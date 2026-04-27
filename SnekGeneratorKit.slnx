@@ -1,1 +1,6 @@
-<Solution />
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="GeneratorIntegrationTests/GeneratorIntegrationTests.csproj" />
+  </Folder>
+  <Project Path="Generators/Generators.csproj" />
+</Solution>
