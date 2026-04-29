@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace Generators.Utilities;
@@ -37,7 +38,7 @@ public static class SyntaxProcessExtensions
             // Get the containing syntax node for the type declaration
             // (could be a nested type, for example)
             var potentialNamespaceParent = declarationSyntax.Parent;
-    
+
             // Keep moving "out" of nested classes etc until we get to a namespace
             // or until we run out of parents
             while (potentialNamespaceParent != null &&
@@ -52,7 +53,7 @@ public static class SyntaxProcessExtensions
             {
                 // We have a namespace. Use that as the type
                 nameSpace = namespaceParent.Name.ToString();
-        
+
                 // Keep moving "out" of the namespace declarations until we 
                 // run out of nested namespace declarations
                 while (true)
@@ -70,6 +71,24 @@ public static class SyntaxProcessExtensions
 
             // return the final namespace
             return nameSpace;
+        }
+    }
+
+    extension(Accessibility accessibility)
+    {
+        public string GetAccessibilityKeyword()
+        {
+            return accessibility switch
+            {
+                Accessibility.Public => "public",
+                Accessibility.Private => "private",
+                Accessibility.Internal => "internal",
+                Accessibility.Protected => "protected",
+                Accessibility.ProtectedOrInternal => "private protected",
+                Accessibility.ProtectedAndInternal => "protected internal",
+                // Accessibility.File => "file",
+                _ => "internal",
+            };
         }
     }
 }

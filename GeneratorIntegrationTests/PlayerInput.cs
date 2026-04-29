@@ -2,7 +2,7 @@
 
 namespace GeneratorIntegrationTests;
 
-public abstract record PlayerInput;
+abstract record PlayerInput;
 
 [SingleConcept]
-public sealed partial record InvalidInput : PlayerInput;
+sealed partial record InvalidInput : PlayerInput;

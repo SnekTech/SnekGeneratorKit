@@ -3,8 +3,11 @@
 public class UnitTest1
 {
     [Fact]
-    public void Test1()
+    public void AlwaysGetTheSameInstance()
     {
-        var invalidInput = InvalidInput.Instance;
+        var invalidInput1 = InvalidInput.Instance;
+        var invalidInput2 = InvalidInput.Instance;
+        
+        Assert.Equal(invalidInput1, invalidInput2);
     }
 }
